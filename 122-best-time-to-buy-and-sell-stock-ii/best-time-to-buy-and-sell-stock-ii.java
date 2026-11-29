@@ -4,25 +4,11 @@ class Solution {
         int min = 999999;
         int n = prices.length;
 
-        for(int i =0;i<n;i++){
-            int pro = 0;
-            if(prices[i] < min){
-                min = prices[i];
-            }
-            pro = prices[i] - min;
-            if(pro > max){
-                max = pro;
-            }
-            if(i<n-1 && prices[i+1] < prices[i]){
-                sum += max;
-                min = 9999999;
-                max = 0;
-                c++;
-            }
-            if(i == n-1){
-                sum+=max;
-            }
-        }
+        for (int i = 1; i < n; i++) {
+    if (prices[i] > prices[i-1]) {
+        sum += prices[i] - prices[i-1];
+    }
+}
         return sum;
     }
 }
