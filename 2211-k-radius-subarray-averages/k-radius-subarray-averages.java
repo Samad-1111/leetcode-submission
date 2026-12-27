@@ -1,22 +1,26 @@
 class Solution {
     public int[] getAverages(int[] nums, int k) {
-        
         int n = nums.length;
+        int[] arr = new int[n];
         long sum = 0;
-        int[] avg = new int[n];
-        Arrays.fill(avg,-1);
-
-        if(2*k + 1 > nums.length) return avg;
+        int avg = 0;
+        Arrays.fill(arr,-1);
         
-        for(int i = 0;i< 2 * k + 1;i++){
+        int val = 2 * k + 1;
+        if(n < val){
+            return arr;
+        }
+        for(int i =0;i<val;i++){
             sum += nums[i];
         }
-        avg[k] =(int) (sum/(2*k+1));
-
-        for(int i = 2 *k + 1;i<n;i++){
-            sum = sum - nums[i-(2*k+1)] + nums[i];
-            avg[i-k] =(int) (sum/(2*k+1));
+        avg = (int) (sum/val);
+        
+        for(int i =k;i<n-k-1;i++){
+            arr[i] = avg;
+            sum = sum - nums[i-k] + nums[i+k+1];
+            avg = (int) (sum/val);
         }
-        return avg;
+        arr[n-k-1] = avg;
+        return arr;
     }
 }
