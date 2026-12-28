@@ -1,1 +1,1 @@
-<h2>minimum-size-subarray-sum Notes</h2><hr>[ Time taken: 2hrs 44m 50s ]
+<h2>minimum-size-subarray-sum Notes</h2><hr>[ Time taken: 42m 28s ]
